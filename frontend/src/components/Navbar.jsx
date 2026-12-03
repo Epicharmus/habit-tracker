@@ -1,34 +1,41 @@
 import React from "react";
 import { Link, useNavigate } from "react-router-dom";
 
-const Navbar = ({user, setUser}) => {
-    const navigate = useNavigate();
+const Navbar = ({ user, setUser }) => {
+  const navigate = useNavigate();
 
-    const handleLogout = () => {
-        localStorage.removeItem("token");
-        setUser(null);
-        navigate("/login");
-    }
+  const handleLogout = () => {
+    localStorage.removeItem("token");
+    setUser(null);
+    navigate("/login");
+  };
 
-    return (
-        <nav className="bg-gray-800 p-4">
-            <div className="container mx-auto flex justify-between items-center">
-                <Link to="/" className="text-white text-lg font-bold">
-                    Habit Tracker
-                </Link>
-                <div>
-                    {user ? (
-                        <button className="text-white bg-red-500 px-4 py-2 rounded hover:bg-red-600" onClick={handleLogout}>Logout</button>
-                    ) : (
-                        <>
-                            <Link className="text-white mx-2 hover:underline" to="/login">Login</Link>
-                            <Link className="text-white mx-2 hover:underline" to="/register">Register</Link>
-                        </>
-                    )}
-                </div>
-            </div>
-        </nav>
-    );
+  return (
+    <nav className="navbar">
+      <div className="navbar-container">
+        <Link to="/" className="navbar-logo">
+          Habit Tracker
+        </Link>
+
+        <div className="navbar-links">
+          {user ? (
+            <button className="logout-button" onClick={handleLogout}>
+              Logout
+            </button>
+          ) : (
+            <>
+              <Link className="navbar-link" to="/login">
+                Login
+              </Link>
+              <Link className="navbar-link" to="/register">
+                Register
+              </Link>
+            </>
+          )}
+        </div>
+      </div>
+    </nav>
+  );
 };
 
 export default Navbar;

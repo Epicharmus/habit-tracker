@@ -3,67 +3,73 @@ import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 
 const Login = ({ setUser }) => {
-    const [formData, setFormData] = useState({
-        email: "",
-        password: ""
+  const [formData, setFormData] = useState({
+    email: "",
+    password: "",
+  });
+  const [error, setError] = useState("");
+  const navigate = useNavigate();
+
+  const handleChange = (e) => {
+    setFormData({
+      ...formData,
+      [e.target.name]: e.target.value,
     });
-    const [error, setError] = useState("");
-    const navigate = useNavigate();
+  };
 
-    const handleChange = (e) => {
-        setFormData({
-            ...formData,
-            [e.target.name]: e.target.value
-        });
-    };
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    try {
+      const res = await axios.post("/api/users/login", formData);
+      localStorage.setItem("token", res.data.token);
+      setUser(res.data);
+      navigate("/");
+    } catch (err) {
+      setError(err.response?.data?.message || "Login failed");
+    }
+  };
 
-    const handleSubmit = async (e) => {
-        e.preventDefault();
-        try {
-            const res = await axios.post("/api/users/login", formData);
-            localStorage.setItem("token", res.data.token);
-            setUser(res.data);
-            navigate("/");
-        } catch (err){
-            setError(err.response?.data?.message || "Login failed");
-        }
-    };
+  return (
+    <div className="auth-container">
+      <div className="auth-card">
+        <h2 className="auth-heading">Login</h2>
 
-    return (
-        <div className="min-h-screen flex items-center justify-center bg-gray-100">
-            <div className="bg-white p-8 rounded-1g shadow-1g w-full max-w-md border border-gray-200">
-                <h2 className="text-2xl font-bold mb-6 text-center text-gray-800">
-                    Login
-                </h2>
-                {error && <p className = "text-red-500 mb-4 text-sm">{error}</p>}
-                <form onSubmit={handleSubmit}>
-                    <div className="mb-4">
-                        <label className = "block text-gray-600 text-sm font-medium mb-1">Email</label>
-                        <input className = "w-full p-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-200 outline-none focus:border-blue-400"
-                        type="email"
-                        name="email"
-                        value={formData.email}
-                        onChange={handleChange}
-                        placeholder="Enter your email"
-                        required />
-                    </div>
-                    <div className="mb-6">
-                        <label className = "block text-gray-600 text-sm font-medium mb-1">Password</label>
-                        <input className = "w-full p-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-200 outline-none focus:border-blue-400"
-                        type="password"
-                        name="password"
-                        value={formData.password}
-                        onChange={handleChange}
-                        placeholder="Enter your password"
-                        required />
-                    </div>
-                    <button className="w-full bg-blue-500 text-white p-3 rounded-md mt-6 hover:bg-blue-600 font-medium cursor-pointer transition-colors duration-300">
-                        Login
-                    </button>
-                </form>
-            </div>
-        </div>
-    );
+        {error && <p className="auth-error">{error}</p>}
+
+        <form onSubmit={handleSubmit} className="auth-form">
+          <div className="auth-field">
+            <label className="auth-label">Email</label>
+            <input
+              className="auth-input"
+              type="email"
+              name="email"
+              value={formData.email}
+              onChange={handleChange}
+              placeholder="Enter your email"
+              required
+            />
+          </div>
+
+          <div className="auth-field">
+            <label className="auth-label">Password</label>
+            <input
+              className="auth-input"
+              type="password"
+              name="password"
+              value={formData.password}
+              onChange={handleChange}
+              placeholder="Enter your password"
+              required
+            />
+          </div>
+
+          <button type="submit" className="auth-button">
+            Login
+          </button>
+        </form>
+      </div>
+    </div>
+  );
 };
 
 export default Login;
