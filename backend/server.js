@@ -14,8 +14,8 @@ app.use(express.json());
 app.use("/api/users", authRoutes);
 app.use("/api/habits", habitRoutes);
 
-connectDB();
-
-app.listen(PORT, () => {
-  console.log(`Server started at port ${PORT}`);
+connectDB().then(() => {
+  app.listen(PORT, () => {
+    console.log(`Server started at port ${PORT}`);
+  });
 });
