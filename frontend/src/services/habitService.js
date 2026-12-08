@@ -1,7 +1,7 @@
 import axios from "axios";
 
 const habitAPI = axios.create({
-  baseURL: "/api/habits",
+  baseURL: `${import.meta.env.VITE_API_URL || ""}/api/habits`,
 });
 
 // Add JWT to every request
