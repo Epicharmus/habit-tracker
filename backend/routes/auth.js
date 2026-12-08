@@ -8,6 +8,17 @@ const router = express.Router();
 // Register
 router.post("/register", async (req, res) => {
     const { username, email, password } = req.body;
+
+    const isValidEmail = (email) => {
+        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    };
+
+    if (password.length < 8) {
+        return res.status(400).json({
+            message: "Password must be at least 8 characters long"
+        });
+    }
+
     try {
     if (!username || !email || !password) {
         return res.status(400).json({ message: "Please fill all the fields" });
@@ -18,6 +29,11 @@ router.post("/register", async (req, res) => {
         return res.status(400).json({ message: "User already exists" });
     }
 
+    if (!isValidEmail(email)) {
+        return res.status(400).json({
+            message: "Please enter a valid email address"
+        });
+    }
     const user = await User.create({ username, email, password });
     const token = generateToken(user._id);
     res.status(201).json({
